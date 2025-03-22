@@ -77,7 +77,7 @@ int main() {
 ```
 # 코드설명
 ## 1.헤더 파일
-```
+```cpp
 #include <stdio.h>//표준입출력 함수들을 사용하기 위헤 포함시킴
 #include <stdlib.h>//메모리 할당 및 변환 함수를 위해 포함
 #include <string.h>//문자열 함수를 사용하기 위해 포함
@@ -85,7 +85,7 @@ int main() {
 ```
 # 2.이진수에서 십진수 변환 코드 설명
 ## 함수 선언
-```
+```cpp
 int binaryToDecimal(const char *binary) {
 ```
 - int 함수->정수형값 반환
@@ -93,19 +93,19 @@ int binaryToDecimal(const char *binary) {
 - const char *binary는 입력 매개변수(함수가 호출될 때 외부에서 받아들이는 값)->이진수 문자열을 가리킴->const(변수를 상수화 시키는 키워드)는 문자열이 함수 내에서 변경되지않음을 보장
 
 ## 변수 초기화
-```
+```cpp
 int decimal = 0;
 ```
 - decimal 변수를 0으로 초기화함->이 변수에 최종적으로 계산딘 십지수 값이 저장됨
 
 ## 문자열 길이 구하기
-```
+```cpp
 int length = strlen(binary);
 ```
 - stelen(문자열 길이를 계산하는 함수)를 이용->계산된 값을 length에 저장함
 
 ## 반복문 시작
-```
+```cpp
 for (int i = 0; i < length; i++) {
 ```
 
@@ -113,14 +113,14 @@ for (int i = 0; i < length; i++) {
 
 ## 조건문->현재 자리수 확인
 
-```
+```cpp
 if (binary[length - 1 - i] == '1') {
 ```
 - binary[length - 1 - i]는 이진수 문자열의 현재 자리수를 나타냄(참고||이진수는 오른쪽에서 왼쪽으로 읽어야함)->길이에서 i를 뺴 인덱스를 계산
 - 현재자리수가 1인지 확인하는 이유:이진수에서 실제로 값이 존재하는지 판단하기 위해->만약 1이라면 해당자리의 값(2의 거듭제곱)을 decimal에 추가함
 
 ## 거듭제곱 계산 및 누적
-```
+```cpp
 decimal += pow(2, i);
 ```
 - pow(2, i)는 2의 i 거듭제곰을 계산->이 값이 현재 이진수값
@@ -132,7 +132,7 @@ decimal += pow(2, i);
  -네 번째 자리는 2^3 (1) → 8을 더함
 
 ## 함수 종료및 반환
-```
+```cpp
 }
 return decimal;
 ```
@@ -140,18 +140,18 @@ return decimal;
 
 # 3,10진법을 2진법으로 변환하는 함수
 ##함수 선언
-```
+```cpp
 void decimalToBinary(int decimal, char *binary) {
 ```
 - void는 decimalToBinary가 반환되지 않음을 의미함
 - decimal은 변환할 10진수 값->chat *binary는 변환된 2진수 문자열이 저장된 배열임
 ##변수 초기화
-```
+```cpp
 int index = 0;
 ```
 - index변수를 0으로 초기화,이 변수는 2진수 문자열에서 현재 위치를 추적하는데 사용됨
 ##변환과정
-```
+```cpp
 while (decimal > 0) {
     binary[index++] = (decimal % 2) + '0';
     decimal /= 2;
@@ -164,13 +164,13 @@ while (decimal > 0) {
 - binary[index++]:변환된 2진수 문자를 binary배열에 저장->index를 증가시킴
 - decimal /=2:현재 10진수를 2로 나누어 다음 자리수를 계산
 ## 문자열 종료
-```
+```cpp
 binary[index] = '\0';
 ```
 - 2진수 문자열의 끝을 나타내기 위한 null문자(\0)을 추가 시킴->이는 문자열이 끝났음을 c언어에 알리는 역활임
 
 ## 문자열 뒤집기
-```
+```cpp
 for (int i = 0; i < index / 2; i++) {
     char temp = binary[i];
     binary[i] = binary[index - 1 - i];
@@ -185,14 +185,14 @@ binary[index - 1 - i] = temp;: 임시 변수에 저장된 문자를 대칭인 �
 
 # 4,10진법을 16진법으로 변환
 ## decimalToHex 함수 선언
-```
+```cpp
 void decimalToHex(int decimal, char *hex) {
 ```
 - 이 함수는 반환값이 없으며 두 개의 매개변수를 받음
 - int decimal: 변환할 십진수 값을 입력받음
 -char *hex: 변환된 16진수 문자열을 저장할 배열임
 ## 10진수를 16진수로 변환 
-```
+```cpp
 sprintf(hex, "%X", decimal);
 }
 ```
@@ -202,13 +202,13 @@ sprintf(hex, "%X", decimal);
 
 # 5,16진법을 10진법으로 변환
 ## hexToDecimal 함수선언
-```
+```cpp
 int hexToDecimal(const char *hex) {
 ```
 - 이 함수는 16진수 문자열을 입력받고->해당하는 십진수 값을 반환함
 - const char *hex: 변환할 16진수 문자열을 입력받음
 ## 16진수를 10진수로 변환
-```
+```cpp
 return (int)strtol(hex, NULL, 16);
 ```
 - strtol 함수는 문자열을 정수로 변환하는 함수다
@@ -220,47 +220,47 @@ return (int)strtol(hex, NULL, 16);
 
 # 6,2진법을 16진법으로 변환
 ## binaryToHex 함수 선언
-```
+```cpp
 void binaryToHex(const char *binary, char *hex) {
 ```
 - 이 함수는 반환값이 없으,두 개의 매개변수를 받어
 - const char *binary: 변환할 2진수 문자열을 입력받는당
 - char *hex: 변환된 16진수 문자열을 저장할 배열의 저장소 입니당
 ## 2진수를 10진수로 변환
-```
+```cpp
 int decimal = binaryToDecimal(binary);
 ```
 - binaryToDecimal 함수를 호출하여 입력된 2진수 문자열을 10진수 정수로 변환됨
 - 변환된 십진수 값은 decimal 변수에 저장됨
 ## 10진수를 16진수로 변환
-```
+```cpp
 decimalToHex(decimal, hex);
 }
 ```
 - decimalToHex 함수를 호출하여 decimal 값을 16진수 문자열로 변환하며 그 결과값을 hex에 저장합니다
 # 7,16진법을 2진법으로 변환
 ## hexToBinary 함수 선언
-```
+```cpp
 void hexToBinary(const char *hex, char *binary) {
 ```
 - 이 함수 역시 반환 값 따윈 없다->허나 두 개의 매개변수를 받는다.
 - const char *hex: 변환할 16진수 문자열을 입력 받는다
 - char *binary: 변환된 2진수 문자열을 저장할 배열의 저장소 입다.
 ## 16진수를 십진수로 변환
-```
+```cpp
 int decimal = hexToDecimal(hex);
 ```
 - hexToDecimal 함수를 불러서 입력된 16진수 문자열을 10진수 정수로 변환함
 - 변환된 십진수 값은 decimal 변수에 저장됨
 ## 10진수를 2진수로 변환
-```
+```cpp
 decimalToBinary(decimal, binary);
 }
 ```
 - decimalToBinary 함수를 호출하여 decimal 값을 2진수 문자열로 변환하고, 그 결과를 binary에 저장합니다.
 # 8,코드사용예시
 ## main() 변수 선언
-```
+```cpp
 int main() {
     char binary[32];
     char hex[10];
@@ -270,14 +270,14 @@ int main() {
 - char hex[10]: 최대 8자리의 16진수 문자열을 저장할 배열
 - int decimal: 십진수 값을 저장할 정수형 변수
 ## 2진수를 16진수로 변환 후 출력 방식
-```
+```cpp
     strcpy(binary, "10111011");
     binaryToHex(binary, hex);
     printf("%s (2진법) → %s (16진법)\n", binary, hex);
 ```
 - 2진수 문자열 초기화:binary 배열에 "10111011"이라는 2진수 문자열을 복사->변환 후 호출:binaryToHex 함수를 호출하여 binary를 16진수로 변환하고 hex에 저장함->출력
 ## 16진수를 2진수로 변환
-```
+```cpp
     strcpy(hex, "BB");
     hexToBinary(hex, binary);
     printf("%s (16진법) → %s (2진법)\n", hex, binary);
@@ -285,26 +285,26 @@ int main() {
 - 16진수 문자열 초기화(strcpy(hex, "BB"):): hex 배열에 "BB"라는 16진수 문자열을 복사->변한 후 호출(hexToBinary(hex, binary);):hexToBinary 함수를 호출하여 hex를 2진수로 변환하고 결과를 binary에 저장
 ->출력
 ## 2진수를 10진수로 변환
-```
+```cpp
     decimal = binaryToDecimal(binary);
     printf("%s (2진법) → %d (10진법)\n", binary, decimal);
 ```
 - 변환 호출(decimal = binaryToDecimal(binary);):binaryToDecimal 함수를 호출하여 binary를 10진수로 변환하고 결과를 decimal에 저장->출력(printf("%s (2진법) → %d (10진법)\n", binary, decimal);)
 ## 10진수를 2진수로 변환
-```
+```cpp
     decimal = 13;
     decimalToBinary(decimal, binary);
     printf("%d (10진법) → %s (2진법)\n", decimal, binary);
 ```
 - 10진수 초기화(decimal = 13;):decimal 변수에 13을 저장->변환 및 호출(decimalToBinary(decimal, binary);):decimalToBinary 함수를 호출하여 decimal을 2진수로 변환하고 결과를 binary에 저장->출력(printf("%d (10진법) → %s (2진법)\n", decimal, binary);)
 ## 10진수를 16진수로 변환
-```
+```cpp
     decimalToHex(decimal, hex);
     printf("%d (10진법) → %s (16진법)\n", decimal, hex);
 ```
 - 변환 호출(decimalToHex(decimal, hex);):decimalToHex 함수를 호출하여 decimal을 16진수로 변환하고 결과를 hex에 저장->출력(printf("%d (10진법) → %s (16진법)\n", decimal, hex);)
 ## 프로그램 종료
-```
+```cpp
     return 0;
 }
 ```
