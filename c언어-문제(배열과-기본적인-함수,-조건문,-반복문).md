@@ -42,3 +42,87 @@
 *   조건문을 사용하여 최고 점수와 최저 점수를 갱신시킴.
 
 **못풀어도 됨 대신 최대한 노력은 해볼것**
+
+**정답**
+```
+#include <stdio.h>
+
+// 학생 점수를 입력받는 함수
+void inputScores(int scores[], int numStudents) {
+    for (int i = 0; i < numStudents; i++) {
+        printf("학생 %d 점수: ", i + 1);
+        scanf("%d", &scores[i]);
+    }
+}
+
+// 총점을 계산하는 함수
+int calculateTotal(int scores[], int numStudents) {
+    int total = 0;
+    for (int i = 0; i < numStudents; i++) {
+        total += scores[i];
+    }
+    return total;
+}
+
+// 평균을 계산하는 함수
+float calculateAverage(int total, int numStudents) {
+    return (float)total / numStudents;
+}
+
+// 최고 점수를 찾는 함수
+int findMaxScore(int scores[], int numStudents) {
+    int maxScore = scores[0];
+    for (int i = 1; i < numStudents; i++) {
+        if (scores[i] > maxScore) {
+            maxScore = scores[i];
+        }
+    }
+    return maxScore;
+}
+
+// 최저 점수를 찾는 함수
+int findMinScore(int scores[], int numStudents) {
+    int minScore = scores[0];
+    for (int i = 1; i < numStudents; i++) {
+        if (scores[i] < minScore) {
+            minScore = scores[i];
+        }
+    }
+    return minScore;
+}
+
+// 결과 출력함수
+void printResults(int scores[], int numStudents, int total, float average, int maxScore, int minScore) {
+    printf("\n 결과 \n");
+    printf("학생 점수: ");
+    for (int i = 0; i < numStudents; i++) {
+        printf("%d ", scores[i]);
+    }
+    printf("\n");
+    printf("총점: %d\n", total);
+    printf("평균: %.2f\n", average);
+    printf("최고 점수: %d\n", maxScore);
+    printf("최저 점수: %d\n", minScore);
+}
+
+int main() {
+    int numStudents;
+
+    printf("학생 수를 입력하세요: ");
+    scanf("%d", &numStudents);
+
+    int scores[numStudents]; 
+
+    inputScores(scores, numStudents);
+
+    int total = calculateTotal(scores, numStudents);
+    float average = calculateAverage(total, numStudents);
+    int maxScore = findMaxScore(scores, numStudents);
+    int minScore = findMinScore(scores, numStudents);
+
+    printResults(scores, numStudents, total, average, maxScore, minScore);
+
+    return 0;
+}
+```
+- 코드 분석이라도 한번 해보세요
