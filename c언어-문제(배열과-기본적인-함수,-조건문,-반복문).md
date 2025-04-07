@@ -125,4 +125,188 @@ int main() {
     return 0;
 }
 ```
+#동적할당방식으로 고친 코드
+```cpp
+//동적 할당 방식
+#include <stdio.h>
+#include <stdlib.h> // malloc, free 함수를 사용하기 위해 추가
+
+// 학생 점수 입력 함수
+void inputScores(int *scores, int numStudents) {
+    for (int i = 0; i < numStudents; i++) {
+        printf("학생 %d 점수: ", i + 1);
+        scanf("%d", &scores[i]);
+    }
+}
+
+// 총점 계산 함수
+int calculateTotal(int *scores, int numStudents) {
+    int total = 0;
+    for (int i = 0; i < numStudents; i++) {
+        total += scores[i];
+    }
+    return total;
+}
+
+// 평균 계산 함수
+float calculateAverage(int total, int numStudents) {
+    return (float)total / numStudents;
+}
+
+// 최고 점수 찾기 함수
+int findMaxScore(int *scores, int numStudents) {
+    int maxScore = scores[0];
+    for (int i = 1; i < numStudents; i++) {
+        if (scores[i] > maxScore) {
+            maxScore = scores[i];
+        }
+    }
+    return maxScore;
+}
+
+// 최저 점수 찾기 함수
+int findMinScore(int *scores, int numStudents) {
+    int minScore = scores[0];
+    for (int i = 1; i < numStudents; i++) {
+        if (scores[i] < minScore) {
+            minScore = scores[i];
+        }
+    }
+    return minScore;
+}
+
+// 결과 출력 함수
+void printResults(int *scores, int numStudents, int total, float average, int maxScore, int minScore) {
+    printf("\n--- 결과 ---\n");
+    printf("점수: ");
+    for (int i = 0; i < numStudents; i++) {
+        printf("%d ", scores[i]);
+    }
+    printf("\n");
+    printf("총점: %d\n", total);
+    printf("평균: %.2f\n", average);
+    printf("최고 점수: %d\n", maxScore);
+    printf("최저 점수: %d\n", minScore);
+}
+
+int main() {
+    int numStudents;
+    int *scores; // 포인터 선언
+
+    printf("학생 수를 입력하세요: ");
+    scanf("%d", &numStudents);
+
+    // 동적 메모리 할당
+    scores = (int *)malloc(numStudents * sizeof(int));
+
+    if (scores == NULL) {
+        printf("메모리 할당 실패!\n");
+        return 1;
+    }
+
+    inputScores(scores, numStudents);
+
+    int total = calculateTotal(scores, numStudents);
+    float average = calculateAverage(total, numStudents);
+    int maxScore = findMaxScore(scores, numStudents);
+    int minScore = findMinScore(scores, numStudents);
+
+    printResults(scores, numStudents, total, average, maxScore, minScore);
+
+    free(scores); 
+    scores = NULL; 
+
+    return 0;
+}
+```
+#//정적 배열 방식으로 수정한 코드
+```cpp
+//정적 배열 방식
+#include <stdio.h>
+
+#define MAX_STUDENTS 100 // 최대 학생 수 정의
+
+// 학생 점수 입력 함수
+void inputScores(int scores[], int numStudents) {
+    for (int i = 0; i < numStudents; i++) {
+        printf("학생 %d 점수: ", i + 1);
+        scanf("%d", &scores[i]);
+    }
+}
+
+// 총점 계산 함수
+int calculateTotal(int scores[], int numStudents) {
+    int total = 0;
+    for (int i = 0; i < numStudents; i++) {
+        total += scores[i];
+    }
+    return total;
+}
+
+// 평균 계산 함수
+float calculateAverage(int total, int numStudents) {
+    return (float)total / numStudents;
+}
+
+// 최고 점수 찾기 함수
+int findMaxScore(int scores[], int numStudents) {
+    int maxScore = scores[0];
+    for (int i = 1; i < numStudents; i++) {
+        if (scores[i] > maxScore) {
+            maxScore = scores[i];
+        }
+    }
+    return maxScore;
+}
+
+// 최저 점수 찾기 함수
+int findMinScore(int scores[], int numStudents) {
+    int minScore = scores[0];
+    for (int i = 1; i < numStudents; i++) {
+        if (scores[i] < minScore) {
+            minScore = scores[i];
+        }
+    }
+    return minScore;
+}
+
+// 결과 출력 함수
+void printResults(int scores[], int numStudents, int total, float average, int maxScore, int minScore) {
+    printf("\n--- 결과 ---\n");
+    printf("점수: ");
+    for (int i = 0; i < numStudents; i++) {
+        printf("%d ", scores[i]);
+    }
+    printf("\n");
+    printf("총점: %d\n", total);
+    printf("평균: %.2f\n", average);
+    printf("최고 점수: %d\n", maxScore);
+    printf("최저 점수: %d\n", minScore);
+}
+
+int main() {
+    int numStudents;
+
+    printf("학생 수를 입력하세요: ");
+    scanf("%d", &numStudents);
+
+    if (numStudents > MAX_STUDENTS) {
+        printf("최대 학생 수를 초과했습니다.\n");
+        return 1; // 에러 처리
+    }
+
+    int scores[MAX_STUDENTS]; // 정적 배열 사용
+
+    inputScores(scores, numStudents);
+
+    int total = calculateTotal(scores, numStudents);
+    float average = calculateAverage(total, numStudents);
+    int maxScore = findMaxScore(scores, numStudents);
+    int minScore = findMinScore(scores, numStudents);
+
+    printResults(scores, numStudents, total, average, maxScore, minScore);
+
+    return 0;
+}
+```
 - 코드 분석이라도 한번 해보세요
