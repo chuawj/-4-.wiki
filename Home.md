@@ -8,9 +8,11 @@ Welcome to the -4- wiki!
 # 스터디 기록
 
 - [4조 스터디 기록](https://github.com/chuawj/-4-/wiki/20250324-4%EC%A1%B0-%EC%8A%A4%ED%84%B0%EB%94%94)
-
+------------------------------------------
 - [조건문 스터디](https://github.com/chuawj/c-studing/wiki/%EC%A1%B0%EA%B1%B4%EB%AC%B8-%EC%8A%A4%ED%84%B0%EB%94%94)
 
 - [반복문 스터디](https://github.com/chuawj/c-studing/wiki/%EB%B0%98%EB%B3%B5%EB%AC%B8%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B4%EB%83%90%3F(c%EC%96%B8%EC%96%B4)%E2%80%90-%EC%98%88%EC%8A%B5%ED%95%98%EB%A9%B4-%ED%8E%B8%ED%95%A8)
 
 - [함수&포인터 스터디](https://github.com/chuawj/c-studing/wiki/c%EC%96%B8%EC%96%B4_%ED%95%A8%EC%88%98%EC%99%80-%ED%8F%AC%EC%9D%B8%ED%84%B0%EC%97%90-%EB%8C%80%ED%95%B4)
+
+-[배열 스터디](https://github.com/chuawj/c-studing/wiki/c%EC%96%B8%EC%96%B4-%EB%B0%B0%EC%97%B4%EC%97%90-%EB%8C%80%ED%95%B4)
