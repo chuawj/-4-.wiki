@@ -9,7 +9,7 @@ Welcome to the -4- wiki!
 
 - [4조 스터디 기록](https://github.com/chuawj/-4-/wiki/20250324-4%EC%A1%B0-%EC%8A%A4%ED%84%B0%EB%94%94)
 
-- [조건문 스터디](https://github.com/chuawj/c-studing/wiki/%EB%B0%98%EB%B3%B5%EB%AC%B8%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B4%EB%83%90%3F(c%EC%96%B8%EC%96%B4)%E2%80%90-%EC%98%88%EC%8A%B5%ED%95%98%EB%A9%B4-%ED%8E%B8%ED%95%A8)
+- [조건문 스터디](https://github.com/chuawj/c-studing/wiki/%EC%A1%B0%EA%B1%B4%EB%AC%B8%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B4%EC%96%8F!%3F(%EC%9D%B4%EA%B2%83%EB%8F%84-%EC%98%88%EC%8A%B5%ED%95%98%EB%A9%B4-%ED%8E%B8%ED%95%A8)
 
 - [반복문 스터디](https://github.com/chuawj/c-studing/wiki/%EB%B0%98%EB%B3%B5%EB%AC%B8%EC%9D%B4-%EB%AC%B4%EC%97%87%EC%9D%B4%EB%83%90%3F(c%EC%96%B8%EC%96%B4)%E2%80%90-%EC%98%88%EC%8A%B5%ED%95%98%EB%A9%B4-%ED%8E%B8%ED%95%A8)
 
