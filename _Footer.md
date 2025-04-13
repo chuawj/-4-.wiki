@@ -14,6 +14,9 @@ C、C++
 3。수정하고 바로 실행이 가능하다
 ### 예시
 python, JavaScript
+
+
+#사용자 정의 함수 코드 작성
 ```c++
 #include <stdio.h>
 
