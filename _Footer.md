@@ -16,7 +16,7 @@ C、C++
 python, JavaScript
 
 
-#사용자 정의 함수 코드 작성
+# 사용자 정의 함수 코드 작성
 ```c++
 #include <stdio.h>
 
