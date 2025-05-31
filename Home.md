@@ -19,4 +19,4 @@ Welcome to the -4- wiki!
 
 ***
 # 프로그래밍 c언어 기초(Point 구조체)
-- 최현준 코드 [Point 구초체 연습](https://github.com/chuawj/c-studing/wiki/Point-%EA%B5%AC%EC%A1%B0%EC%B2%B4-%EC%8B%A4%EC%8A%B5)
+- 최현준 코드 [Point 구조체 연습](https://github.com/chuawj/c-studing/wiki/Point-%EA%B5%AC%EC%A1%B0%EC%B2%B4-%EC%8B%A4%EC%8A%B5)
