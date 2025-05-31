@@ -16,3 +16,7 @@ Welcome to the -4- wiki!
 - [함수&포인터 스터디](https://github.com/chuawj/c-studing/wiki/c%EC%96%B8%EC%96%B4_%ED%95%A8%EC%88%98%EC%99%80-%ED%8F%AC%EC%9D%B8%ED%84%B0%EC%97%90-%EB%8C%80%ED%95%B4)
 
 - [배열 스터디](https://github.com/chuawj/c-studing/wiki/c%EC%96%B8%EC%96%B4-%EB%B0%B0%EC%97%B4%EC%97%90-%EB%8C%80%ED%95%B4)
+
+***
+# 프로그래밍 c언어 기초(Point 구조체)
+- 최현준 코드 [Point 구초체 연습](https://github.com/chuawj/c-studing/wiki/Point-%EA%B5%AC%EC%A1%B0%EC%B2%B4-%EC%8B%A4%EC%8A%B5)
