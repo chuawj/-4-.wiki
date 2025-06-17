@@ -1,4 +1,5 @@
 Welcome to the -4- wiki!
+# 중요 기말고사 범위:[0512~0616 코드](https://github.com/chuawj/-4-/wiki/%EA%B8%B0%EB%A7%90%EA%B3%A0%EC%82%AC-%EC%8B%9C%ED%97%98%EB%B2%94%EC%9C%84)
 # 조원들
 - it 학부 1학년 [박헌휘](https://github.com/chuawj/-4-/wiki/%ED%97%88%EB%8B%88%EA%BA%BC)
 - it 학부 1학년 [한규진](https://github.com/chuawj/-4-/wiki/%ED%95%9C%EA%B7%9C%EC%A7%84)
